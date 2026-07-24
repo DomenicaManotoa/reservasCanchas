@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: samanes-reservas-canchas
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/samanes_db
+    username: samanes_user
+    password: samanes_pass
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate           
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    ec.samanes.reservas: DEBUG
+    org.springframework.security: INFO
