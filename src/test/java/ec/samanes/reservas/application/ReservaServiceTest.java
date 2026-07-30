@@ -3,7 +3,9 @@ package ec.samanes.reservas.application;
 import ec.samanes.reservas.application.service.ReservaService;
 import ec.samanes.reservas.domain.exception.CanchaNoDisponibleException;
 import ec.samanes.reservas.domain.model.*;
-import ec.samanes.reservas.domain.ports.out.*;
+import ec.samanes.reservas.domain.ports.out.NotificacionPort;
+import ec.samanes.reservas.domain.ports.out.ReservaRepositoryPort;
+import ec.samanes.reservas.domain.service.ReservaValidator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -11,22 +13,16 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-/**
- * Tests del servicio de aplicación usando Mockito para
- * simular los puertos salientes.
- */
 @ExtendWith(MockitoExtension.class)
 class ReservaServiceTest {
 
     @Mock private ReservaRepositoryPort reservaRepo;
-    @Mock private CanchaRepositoryPort  canchaRepo;
-    @Mock private UsuarioRepositoryPort usuarioRepo;
+    @Mock private ReservaValidator      reservaValidator;
     @Mock private NotificacionPort      notificacion;
 
     private ReservaService service;
@@ -36,7 +32,7 @@ class ReservaServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new ReservaService(reservaRepo, canchaRepo, usuarioRepo, notificacion);
+        service = new ReservaService(reservaRepo, reservaValidator, notificacion);
 
         canchaDisponible = new Cancha(1L, "Cancha A", TipoSuperficie.CESPED_SINTETICO,
                 10, true, 15.0);
@@ -49,9 +45,8 @@ class ReservaServiceTest {
         LocalDateTime inicio = LocalDateTime.now().plusDays(1);
         LocalDateTime fin    = inicio.plusHours(2);
 
-        when(canchaRepo.buscarPorId(1L)).thenReturn(Optional.of(canchaDisponible));
-        when(usuarioRepo.buscarPorId(1L)).thenReturn(Optional.of(usuario));
-        when(reservaRepo.existeConflictoHorario(anyLong(), any(), any())).thenReturn(false);
+        when(reservaValidator.validarYObtenerCancha(1L, inicio, fin)).thenReturn(canchaDisponible);
+        when(reservaValidator.validarYObtenerUsuario(1L)).thenReturn(usuario);
         when(reservaRepo.guardar(any())).thenAnswer(inv -> {
             Reserva r = inv.getArgument(0);
             r.setId(100L);
@@ -71,9 +66,8 @@ class ReservaServiceTest {
         LocalDateTime inicio = LocalDateTime.now().plusDays(1);
         LocalDateTime fin    = inicio.plusHours(1);
 
-        when(canchaRepo.buscarPorId(1L)).thenReturn(Optional.of(canchaDisponible));
-        when(usuarioRepo.buscarPorId(1L)).thenReturn(Optional.of(usuario));
-        when(reservaRepo.existeConflictoHorario(anyLong(), any(), any())).thenReturn(true);
+        when(reservaValidator.validarYObtenerCancha(1L, inicio, fin))
+                .thenThrow(new CanchaNoDisponibleException(1L));
 
         assertThrows(CanchaNoDisponibleException.class,
                 () -> service.crearReserva(1L, 1L, inicio, fin));
