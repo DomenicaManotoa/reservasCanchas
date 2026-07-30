@@ -52,8 +52,9 @@ public class Reserva {
         return cancha.getPrecioHora().multiplicar(horas);
     }
 
+    /** delega en el propio estado: guard clause en lugar de comparación manual. */
     public boolean puedeCancelarse() {
-        return estado == EstadoReserva.PENDIENTE || estado == EstadoReserva.CONFIRMADA;
+        return estado != null && estado.esCancelable();
     }
 
     public boolean esHorarioValido() {

@@ -2,6 +2,8 @@ package ec.samanes.reservas.domain;
 
 import ec.samanes.reservas.domain.model.*;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.time.LocalDateTime;
 
@@ -39,27 +41,21 @@ class ReservaTest {
         assertFalse(cancha.puedeReservarse());
     }
 
-    @Test
-    void reservaPendienteDebePoderCancelarse() {
+    @ParameterizedTest
+    @CsvSource({
+        "PENDIENTE, true",
+        "CONFIRMADA, true",
+        "CANCELADA, false",
+        "COMPLETADA, false"
+    })
+    void puedeCancelarse_segunEstado(EstadoReserva estado, boolean esperado) {
         Cancha cancha = new Cancha(1L, "A", TipoSuperficie.CEMENTO, 10, true, Money.of(8.0));
         Usuario usuario = new Usuario(1L, "Ana", "G", "a@t.com", "09999", RolUsuario.CLIENTE);
         Reserva reserva = new Reserva(1L, cancha, usuario,
-                LocalDateTime.now().plusDays(1),
-                LocalDateTime.now().plusDays(1).plusHours(2));
+                LocalDateTime.now().plusDays(1), LocalDateTime.now().plusDays(1).plusHours(1));
+        reserva.setEstado(estado);
 
-        assertTrue(reserva.puedeCancelarse());
-    }
-
-    @Test
-    void reservaCanceladaNoPuedeVolverCancelarse() {
-        Cancha cancha = new Cancha(1L, "A", TipoSuperficie.CEMENTO, 10, true, Money.of(8.0));
-        Usuario usuario = new Usuario(1L, "Ana", "G", "a@t.com", "09999", RolUsuario.CLIENTE);
-        Reserva reserva = new Reserva(1L, cancha, usuario,
-                LocalDateTime.now().plusDays(1),
-                LocalDateTime.now().plusDays(1).plusHours(1));
-        reserva.setEstado(EstadoReserva.CANCELADA);
-
-        assertFalse(reserva.puedeCancelarse());
+        assertEquals(esperado, reserva.puedeCancelarse());
     }
 
     @Test
