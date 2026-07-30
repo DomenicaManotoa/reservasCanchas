@@ -10,10 +10,10 @@ public class ReservaRestMapper {
     public ReservaResponse toResponse(Reserva reserva) {
         return new ReservaResponse(
                 reserva.getId(),
-                reserva.getCancha().getId(),
-                reserva.getCancha().getNombre(),
-                reserva.getUsuario().getId(),
-                reserva.getUsuario().getNombreCompleto(),
+                reserva.getCanchaId(),
+                reserva.getCanchaNombre(),
+                reserva.getUsuarioId(),
+                reserva.getUsuarioNombreCompleto(),
                 reserva.getFechaHoraInicio(),
                 reserva.getFechaHoraFin(),
                 reserva.getEstado(),

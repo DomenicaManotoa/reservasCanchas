@@ -18,16 +18,16 @@ public class ReservaPersistenceMapper {
 
     public Reserva toDomain(ReservaEntity entity) {
         if (entity == null) return null;
-        Reserva reserva = new Reserva();
-        reserva.setId(entity.getId());
-        reserva.setCancha(canchaMapper.toDomain(entity.getCancha()));
-        reserva.setUsuario(usuarioMapper.toDomain(entity.getUsuario()));
-        reserva.setFechaHoraInicio(entity.getFechaHoraInicio());
-        reserva.setFechaHoraFin(entity.getFechaHoraFin());
-        reserva.setEstado(entity.getEstado());
-        reserva.setMontoTotal(entity.getMontoTotal());
-        reserva.setFechaCreacion(entity.getFechaCreacion());
-        return reserva;
+        return Reserva.reconstruir(
+                entity.getId(),
+                canchaMapper.toDomain(entity.getCancha()),
+                usuarioMapper.toDomain(entity.getUsuario()),
+                entity.getFechaHoraInicio(),
+                entity.getFechaHoraFin(),
+                entity.getEstado(),
+                entity.getMontoTotal(),
+                entity.getFechaCreacion()
+        );
     }
 
     public ReservaEntity toEntity(Reserva reserva) {

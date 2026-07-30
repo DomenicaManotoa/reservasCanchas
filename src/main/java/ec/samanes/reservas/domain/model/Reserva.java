@@ -28,6 +28,22 @@ public class Reserva {
         this.montoTotal = calcularMonto();
     }
 
+    public static Reserva reconstruir(Long id, Cancha cancha, Usuario usuario,
+                                       LocalDateTime fechaHoraInicio, LocalDateTime fechaHoraFin,
+                                       EstadoReserva estado, double montoTotal,
+                                       LocalDateTime fechaCreacion) {
+        Reserva reserva = new Reserva();
+        reserva.id = id;
+        reserva.cancha = cancha;
+        reserva.usuario = usuario;
+        reserva.fechaHoraInicio = fechaHoraInicio;
+        reserva.fechaHoraFin = fechaHoraFin;
+        reserva.estado = estado;
+        reserva.montoTotal = montoTotal;
+        reserva.fechaCreacion = fechaCreacion;
+        return reserva;
+    }
+
     /** calcula el monto según horas reservadas. */
     public double calcularMonto() {
         if (cancha == null || fechaHoraInicio == null || fechaHoraFin == null) return 0;
@@ -46,6 +62,21 @@ public class Reserva {
                 && fechaHoraFin.isAfter(fechaHoraInicio);
     }
 
+    public Long getCanchaId() {
+        return cancha != null ? cancha.getId() : null;
+    }
+
+    public String getCanchaNombre() {
+        return cancha != null ? cancha.getNombre() : null;
+    }
+
+    public Long getUsuarioId() {
+        return usuario != null ? usuario.getId() : null;
+    }
+
+    public String getUsuarioNombreCompleto() {
+        return usuario != null ? usuario.getNombreCompleto() : null;
+    }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

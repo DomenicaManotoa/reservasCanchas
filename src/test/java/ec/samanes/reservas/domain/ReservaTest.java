@@ -21,7 +21,7 @@ class ReservaTest {
                 "juan@test.com", "0991234567", RolUsuario.CLIENTE);
 
         LocalDateTime inicio = LocalDateTime.of(2025, 8, 1, 10, 0);
-        LocalDateTime fin    = LocalDateTime.of(2025, 8, 1, 12, 0); // 2 horas
+        LocalDateTime fin    = LocalDateTime.of(2025, 8, 1, 12, 0);
 
         Reserva reserva = new Reserva(null, cancha, usuario, inicio, fin);
 
@@ -72,12 +72,30 @@ class ReservaTest {
         Usuario usuario = new Usuario(1L, "x", "y", "x@t.com", "0", RolUsuario.CLIENTE);
 
         LocalDateTime inicio = LocalDateTime.of(2025, 8, 1, 14, 0);
-        LocalDateTime fin    = LocalDateTime.of(2025, 8, 1, 12, 0); // fin antes que inicio
+        LocalDateTime fin    = LocalDateTime.of(2025, 8, 1, 12, 0);
 
         Reserva reserva = new Reserva();
         reserva.setFechaHoraInicio(inicio);
         reserva.setFechaHoraFin(fin);
 
         assertFalse(reserva.esHorarioValido());
+    }
+
+    @Test
+    void reconstruir_devuelveReservaConLosMismosDatos() {
+        Cancha cancha = new Cancha(1L, "Cancha A", TipoSuperficie.CESPED_SINTETICO, 10, true, 15.0);
+        Usuario usuario = new Usuario(1L, "Juan", "Pérez", "juan@test.com", "0991234567", RolUsuario.CLIENTE);
+        LocalDateTime inicio = LocalDateTime.of(2025, 8, 1, 10, 0);
+        LocalDateTime fin    = LocalDateTime.of(2025, 8, 1, 12, 0);
+        LocalDateTime creacion = LocalDateTime.of(2025, 7, 30, 9, 0);
+
+        Reserva reserva = Reserva.reconstruir(5L, cancha, usuario, inicio, fin,
+                EstadoReserva.CONFIRMADA, 30.0, creacion);
+
+        assertEquals(5L, reserva.getId());
+        assertEquals(EstadoReserva.CONFIRMADA, reserva.getEstado());
+        assertEquals(30.0, reserva.getMontoTotal(), 0.001);
+        assertEquals("Juan Pérez", reserva.getUsuarioNombreCompleto());
+        assertEquals("Cancha A", reserva.getCanchaNombre());
     }
 }
