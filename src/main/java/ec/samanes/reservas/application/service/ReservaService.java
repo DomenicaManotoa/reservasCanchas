@@ -29,14 +29,13 @@ public class ReservaService implements ReservaUseCase {
     }
 
     @Override
-    public Reserva crearReserva(Long canchaId, Long usuarioId, LocalDateTime fechaHoraInicio, LocalDateTime fechaHoraFin) {
-        Cancha cancha = obtenerCanchaDisponible(canchaId, fechaHoraInicio, fechaHoraFin);
-        Usuario usuario = obtenerUsuario(usuarioId);
-        Reserva reserva = new Reserva(null, cancha, usuario, fechaHoraInicio, fechaHoraFin);
-        Reserva guardada = reservaRepository.guardar(reserva);
-        notificacionPort.notificarReservaCreada(guardada);
-        return guardada;
-    }
+    public Reserva crearReserva(Long canchaId, Long usuarioId, LocalDateTime inicio, LocalDateTime fin) {
+    Cancha cancha = obtenerCanchaDisponible(canchaId, inicio, fin);
+    Usuario usuario = obtenerUsuario(usuarioId);
+    Reserva guardada = reservaRepository.guardar(new Reserva(null, cancha, usuario, inicio, fin));
+    notificacionPort.notificarReservaCreada(guardada);
+    return guardada;
+}
 
 private Cancha obtenerCanchaDisponible(Long canchaId, LocalDateTime inicio, LocalDateTime fin) {
     Cancha cancha = canchaRepository.buscarPorId(canchaId)
