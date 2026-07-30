@@ -1,12 +1,10 @@
 package ec.samanes.reservas.infrastructure.adapter.out.persistence.mapper;
 
 import ec.samanes.reservas.domain.model.Cancha;
+import ec.samanes.reservas.domain.model.Money;
 import ec.samanes.reservas.infrastructure.adapter.out.persistence.entity.CanchaEntity;
 import org.springframework.stereotype.Component;
 
-/**
- * Mapea entre entidad de dominio {@link Cancha} y entidad JPA {@link CanchaEntity}.
- */
 @Component
 public class CanchaPersistenceMapper {
 
@@ -18,7 +16,7 @@ public class CanchaPersistenceMapper {
                 entity.getSuperficie(),
                 entity.getCapacidadJugadores(),
                 entity.isDisponible(),
-                entity.getPrecioHora()
+                Money.of(entity.getPrecioHora())
         );
     }
 
@@ -30,7 +28,7 @@ public class CanchaPersistenceMapper {
         entity.setSuperficie(cancha.getSuperficie());
         entity.setCapacidadJugadores(cancha.getCapacidadJugadores());
         entity.setDisponible(cancha.isDisponible());
-        entity.setPrecioHora(cancha.getPrecioHora());
+        entity.setPrecioHora(cancha.getPrecioHora().doubleValue());
         return entity;
     }
 }

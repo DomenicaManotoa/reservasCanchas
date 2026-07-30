@@ -35,7 +35,7 @@ class ReservaServiceTest {
         service = new ReservaService(reservaRepo, reservaValidator, notificacion);
 
         canchaDisponible = new Cancha(1L, "Cancha A", TipoSuperficie.CESPED_SINTETICO,
-                10, true, 15.0);
+                10, true, Money.of(15.0));
         usuario = new Usuario(1L, "Juan", "Pérez",
                 "juan@test.com", "0991234567", RolUsuario.CLIENTE);
     }
@@ -57,7 +57,7 @@ class ReservaServiceTest {
 
         assertNotNull(resultado);
         assertEquals(EstadoReserva.PENDIENTE, resultado.getEstado());
-        assertEquals(30.0, resultado.getMontoTotal(), 0.001);
+        assertEquals(30.0, resultado.getMontoTotal().doubleValue(), 0.001);
         verify(notificacion).notificarReservaCreada(any());
     }
 

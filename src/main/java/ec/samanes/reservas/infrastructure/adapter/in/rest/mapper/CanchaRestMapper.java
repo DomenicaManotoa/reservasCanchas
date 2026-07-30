@@ -14,7 +14,7 @@ public class CanchaRestMapper {
                 cancha.getSuperficie(),
                 cancha.getCapacidadJugadores(),
                 cancha.isDisponible(),
-                cancha.getPrecioHora()
+                cancha.getPrecioHora().doubleValue()
         );
     }
 }

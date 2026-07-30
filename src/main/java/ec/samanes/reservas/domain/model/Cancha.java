@@ -6,15 +6,15 @@ public class Cancha {
 
     private Long id;
     private String nombre;
-    private TipoSuperficie superficie; 
+    private TipoSuperficie superficie;
     private int capacidadJugadores;
     private boolean disponible;
-    private double precioHora;       
+    private Money precioHora;
 
     public Cancha() {}
 
     public Cancha(Long id, String nombre, TipoSuperficie superficie,
-                  int capacidadJugadores, boolean disponible, double precioHora) {
+                  int capacidadJugadores, boolean disponible, Money precioHora) {
         this.id = id;
         this.nombre = nombre;
         this.superficie = superficie;
@@ -43,8 +43,8 @@ public class Cancha {
     public boolean isDisponible() { return disponible; }
     public void setDisponible(boolean disponible) { this.disponible = disponible; }
 
-    public double getPrecioHora() { return precioHora; }
-    public void setPrecioHora(double precioHora) { this.precioHora = precioHora; }
+    public Money getPrecioHora() { return precioHora; }
+    public void setPrecioHora(Money precioHora) { this.precioHora = precioHora; }
 
     @Override
     public boolean equals(Object o) {
@@ -60,10 +60,5 @@ public class Cancha {
     public String toString() {
         return "Cancha{id=%d, nombre='%s', superficie=%s, disponible=%b}"
                 .formatted(id, nombre, superficie, disponible);
-    }
-
-    public boolean estaDisponibleParaReserva() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'estaDisponibleParaReserva'");
     }
 }

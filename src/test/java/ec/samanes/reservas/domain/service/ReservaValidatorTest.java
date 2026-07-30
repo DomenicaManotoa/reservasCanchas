@@ -38,7 +38,7 @@ class ReservaValidatorTest {
         validator = new ReservaValidator(reservaRepo, canchaRepo, usuarioRepo);
 
         canchaDisponible = new Cancha(1L, "Cancha A", TipoSuperficie.CESPED_SINTETICO,
-                10, true, 15.0);
+        10, true, Money.of(15.0));
         usuario = new Usuario(1L, "Juan", "Pérez",
                 "juan@test.com", "0991234567", RolUsuario.CLIENTE);
     }

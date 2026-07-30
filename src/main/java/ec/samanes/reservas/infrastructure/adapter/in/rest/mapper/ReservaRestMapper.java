@@ -17,7 +17,7 @@ public class ReservaRestMapper {
                 reserva.getFechaHoraInicio(),
                 reserva.getFechaHoraFin(),
                 reserva.getEstado(),
-                reserva.getMontoTotal(),
+                reserva.getMontoTotal().doubleValue(),
                 reserva.getFechaCreacion()
         );
     }

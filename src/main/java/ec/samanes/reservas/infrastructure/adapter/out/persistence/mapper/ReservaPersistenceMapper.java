@@ -1,5 +1,6 @@
 package ec.samanes.reservas.infrastructure.adapter.out.persistence.mapper;
 
+import ec.samanes.reservas.domain.model.Money;
 import ec.samanes.reservas.domain.model.Reserva;
 import ec.samanes.reservas.infrastructure.adapter.out.persistence.entity.ReservaEntity;
 import org.springframework.stereotype.Component;
@@ -25,7 +26,7 @@ public class ReservaPersistenceMapper {
                 entity.getFechaHoraInicio(),
                 entity.getFechaHoraFin(),
                 entity.getEstado(),
-                entity.getMontoTotal(),
+                Money.of(entity.getMontoTotal()),
                 entity.getFechaCreacion()
         );
     }
@@ -39,7 +40,7 @@ public class ReservaPersistenceMapper {
         entity.setFechaHoraInicio(reserva.getFechaHoraInicio());
         entity.setFechaHoraFin(reserva.getFechaHoraFin());
         entity.setEstado(reserva.getEstado());
-        entity.setMontoTotal(reserva.getMontoTotal());
+        entity.setMontoTotal(reserva.getMontoTotal().doubleValue());
         entity.setFechaCreacion(reserva.getFechaCreacion());
         return entity;
     }

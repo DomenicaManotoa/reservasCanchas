@@ -11,7 +11,7 @@ public class Reserva {
     private LocalDateTime fechaHoraInicio;
     private LocalDateTime fechaHoraFin;
     private EstadoReserva estado;
-    private double montoTotal;
+    private Money montoTotal;
     private LocalDateTime fechaCreacion;
 
     public Reserva() {}
@@ -30,7 +30,7 @@ public class Reserva {
 
     public static Reserva reconstruir(Long id, Cancha cancha, Usuario usuario,
                                        LocalDateTime fechaHoraInicio, LocalDateTime fechaHoraFin,
-                                       EstadoReserva estado, double montoTotal,
+                                       EstadoReserva estado, Money montoTotal,
                                        LocalDateTime fechaCreacion) {
         Reserva reserva = new Reserva();
         reserva.id = id;
@@ -45,38 +45,26 @@ public class Reserva {
     }
 
     /** calcula el monto según horas reservadas. */
-    public double calcularMonto() {
-        if (cancha == null || fechaHoraInicio == null || fechaHoraFin == null) return 0;
+    public Money calcularMonto() {
+        if (cancha == null || fechaHoraInicio == null || fechaHoraFin == null) return Money.cero();
         long minutos = java.time.Duration.between(fechaHoraInicio, fechaHoraFin).toMinutes();
-        return (minutos / 60.0) * cancha.getPrecioHora();
+        double horas = minutos / 60.0;
+        return cancha.getPrecioHora().multiplicar(horas);
     }
 
-    /** solo se puede cancelar si está PENDIENTE o CONFIRMADA. */
     public boolean puedeCancelarse() {
         return estado == EstadoReserva.PENDIENTE || estado == EstadoReserva.CONFIRMADA;
     }
 
-    /** la hora de fin debe ser posterior a la de inicio. */
     public boolean esHorarioValido() {
         return fechaHoraInicio != null && fechaHoraFin != null
                 && fechaHoraFin.isAfter(fechaHoraInicio);
     }
 
-    public Long getCanchaId() {
-        return cancha != null ? cancha.getId() : null;
-    }
-
-    public String getCanchaNombre() {
-        return cancha != null ? cancha.getNombre() : null;
-    }
-
-    public Long getUsuarioId() {
-        return usuario != null ? usuario.getId() : null;
-    }
-
-    public String getUsuarioNombreCompleto() {
-        return usuario != null ? usuario.getNombreCompleto() : null;
-    }
+    public Long getCanchaId() { return cancha != null ? cancha.getId() : null; }
+    public String getCanchaNombre() { return cancha != null ? cancha.getNombre() : null; }
+    public Long getUsuarioId() { return usuario != null ? usuario.getId() : null; }
+    public String getUsuarioNombreCompleto() { return usuario != null ? usuario.getNombreCompleto() : null; }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -96,8 +84,8 @@ public class Reserva {
     public EstadoReserva getEstado() { return estado; }
     public void setEstado(EstadoReserva estado) { this.estado = estado; }
 
-    public double getMontoTotal() { return montoTotal; }
-    public void setMontoTotal(double montoTotal) { this.montoTotal = montoTotal; }
+    public Money getMontoTotal() { return montoTotal; }
+    public void setMontoTotal(Money montoTotal) { this.montoTotal = montoTotal; }
 
     public LocalDateTime getFechaCreacion() { return fechaCreacion; }
     public void setFechaCreacion(LocalDateTime fechaCreacion) { this.fechaCreacion = fechaCreacion; }
