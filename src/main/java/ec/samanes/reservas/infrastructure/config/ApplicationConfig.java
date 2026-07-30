@@ -6,6 +6,7 @@ import ec.samanes.reservas.domain.ports.in.CanchaUseCase;
 import ec.samanes.reservas.domain.ports.in.ReservaUseCase;
 import ec.samanes.reservas.domain.ports.out.*;
 import ec.samanes.reservas.domain.service.ReservaValidator;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -22,7 +23,7 @@ public class ApplicationConfig {
     @Bean
     public ReservaUseCase reservaUseCase(ReservaRepositoryPort reservaRepo,
                                          ReservaValidator reservaValidator,
-                                         NotificacionPort notificacion) {
+                                         @Qualifier("emailNotificacionStrategy") NotificacionPort notificacion) {
         return new ReservaService(reservaRepo, reservaValidator, notificacion);
     }
 
